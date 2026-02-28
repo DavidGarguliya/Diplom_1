@@ -1,0 +1,18 @@
+# Кэш Python.
+__pycache__/
+*.py[cod]
+
+# Кэш и служебные файлы pytest/coverage.
+.pytest_cache/
+.coverage
+.coverage.*
+
+# Локальное окружение.
+.venv/
+venv/
+.vscode/
+
+# Служебные файлы ОС.
+.DS_Store
+
+# Важно: html-отчёт покрытия (папка htmlcov/) не игнорируется и должен попадать в git.
