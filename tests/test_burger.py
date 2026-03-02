@@ -2,7 +2,7 @@
 
 from unittest.mock import MagicMock  # Инструмент для создания мок-объектов.
 
-import pytest 
+import pytest
 
 from burger import Burger  # Класс, который тестируем.
 
@@ -161,32 +161,11 @@ class TestBurger:
             raised_exception = error
         assert isinstance(raised_exception, AttributeError)  # Проверяем, что поднят именно AttributeError.
 
-    def test_get_receipt_contains_bun_borders(self, prepared_receipt_lines):
-        """Проверяет наличие верхней и нижней строк булки в чеке."""
-        lines = prepared_receipt_lines  # Получаем подготовленные строки чека из фикстуры.
-        assert lines[0] == "(==== Brioche ====)"  # Проверяем верхнюю строку булки.
-        assert lines[3] == "(==== Brioche ====)"  # Проверяем нижнюю строку булки.
-
-    def test_get_receipt_uses_lowercase_ingredient_types(self, prepared_receipt_lines):
-        """Проверяет, что типы ингредиентов в чеке записываются в нижнем регистре."""
-        lines = prepared_receipt_lines  # Получаем подготовленные строки чека из фикстуры.
-        assert lines[1].startswith("= sauce ")  # Проверяем регистр типа первого ингредиента.
-        assert lines[2].startswith("= filling ")  # Проверяем регистр типа второго ингредиента.
-
-    def test_get_receipt_keeps_ingredient_order(self, prepared_receipt_lines):
-        """Проверяет, что порядок ингредиентов в чеке совпадает с порядком добавления."""
-        lines = prepared_receipt_lines  # Получаем подготовленные строки чека из фикстуры.
-        assert lines[1:3] == ["= sauce BBQ =", "= filling Cutlet ="]  # Проверяем порядок строк ингредиентов.
-
-    def test_get_receipt_has_blank_line_before_price(self, prepared_receipt_lines):
-        """Проверяет наличие пустой строки перед строкой итоговой цены."""
-        lines = prepared_receipt_lines  # Получаем подготовленные строки чека из фикстуры.
-        assert lines[4] == ""  # Проверяем пустую строку перед ценой.
-
-    def test_get_receipt_contains_correct_price_line(self, prepared_receipt_lines):
-        """Проверяет корректность строки итоговой цены в чеке."""
-        lines = prepared_receipt_lines  # Получаем подготовленные строки чека из фикстуры.
-        assert lines[5] == "Price: 125"  # Проверяем точную строку с ценой.
+    def test_get_receipt_returns_expected_string(self, prepared_receipt_burger):
+        """Проверяет полное соответствие строки чека ожидаемому формату."""
+        receipt = prepared_receipt_burger.get_receipt()  # Вызываем get_receipt в теле теста.
+        expected_receipt = "(==== Brioche ====)\n= sauce BBQ =\n= filling Cutlet =\n(==== Brioche ====)\n\nPrice: 125"  # Собираем полную ожидаемую строку чека.
+        assert receipt == expected_receipt  # Проверяем полное совпадение всей строки чека.
 
     def test_get_receipt_raises_attribute_error_without_bun(self):
         """Проверяет ошибку AttributeError при формировании чека без булки."""

@@ -43,8 +43,8 @@ def ingredient_mock_factory():
 
 
 @pytest.fixture
-def prepared_receipt_lines(ingredient_mock_factory):
-    """Фикстура, которая собирает тестовый бургер и возвращает строки его чека."""
+def prepared_receipt_burger(ingredient_mock_factory):
+    """Фикстура, которая собирает тестовый бургер для проверок чека."""
     from burger import Burger  # Импортируем Burger после подготовки алиасов пакета.
 
     burger = Burger()  # Создаём новый объект бургера.
@@ -56,5 +56,4 @@ def prepared_receipt_lines(ingredient_mock_factory):
     filling = ingredient_mock_factory(price=15, ingredient_type="FILLING", name="Cutlet")  # Создаём мок начинки.
     burger.add_ingredient(sauce)  # Добавляем соус в бургер.
     burger.add_ingredient(filling)  # Добавляем начинку в бургер.
-    receipt_lines = burger.get_receipt().split("\n")  # Формируем чек и разбиваем на строки.
-    return receipt_lines  # Возвращаем строки чека для атомарных проверок.
+    return burger  # Возвращаем бургер для вызова get_receipt в тесте.
